@@ -1,6 +1,6 @@
 ---
 name: x402-compute
-version: 1.42.1
+version: 1.43.0
 description: |
   This skill should be used when the user asks to "provision GPU instance",
   "integrate agent pods over an API", "create pods for my customers",
@@ -22,6 +22,7 @@ description: |
   "confidential / TEE inference", "list grid models", "check grid capacity",
   "Laya", "System One", "Jev-compatible decisions", "typed decision model",
   "private Laya", "serve Laya from the node app",
+  "MARC", "Singularity MARC", "choose a service for my agent", "pick an API or MCP server", "service selection model", "tool selection decision",
   "run a node", "provide compute", "become a grid node", "node operator", "join the grid",
   "stake to run a node", "serve a model on the grid", "earn from compute",
   "deploy an always-on AI agent", "deploy a hosted OpenClaw agent", "spin up a ClawPod",
@@ -240,6 +241,7 @@ reference you need).
 | **"text to speech"**, "TTS", "voiceover", "Grid speech", "audio tags like [laugh]" | Official SDK `speak()` → reserve + sealed `POST /v1/audio/speech` | **`references/speech.md`** |
 | **"read aloud on my Mac"**, "local TTS", "local speech API" | Singularity Node app → Voice Studio, or `http://127.0.0.1:8094/v1/audio/speech` | **`references/speech.md`** |
 | "use Laya", "System One", "Jev-compatible typed decisions", "private Laya" | curl / private sealed System One → `grid.x402compute.cc` | `references/systemone-laya.md` |
+| **"MARC"**, "choose a service / API / MCP server for my agent", "service selection decision", "serve MARC" | `POST /v1/chat/completions` with `model: singularity-layer/Singularity-MARC-0.8B` + MARC system prompt and schema hint; credits or x402 (Solana or Base) | **`references/marc.md`** |
 | "serve Laya from my node", "node app Laya", "System One node operator" | Singularity Node app v1.7.4+ or `sgl` CLI with a local Laya sidecar | `references/systemone-laya.md` + `references/node-operator.md` |
 | **"deploy an agent pod"**, "hosted OpenClaw/ClawPod", "always-on AI agent with its own wallet", "free 24h agent trial" | **`agent_pod.py deploy`** (or `catalog`/`list`/`get`) | **`references/agent-pods.md`** |
 | **"call my pod via the OpenAI API"**, "give my pod an OpenAI-compatible endpoint", "get an API key for my agent pod" | **`agent_pod.py create-key` then `agent_pod.py chat`** | **`references/agent-pods.md`** |
