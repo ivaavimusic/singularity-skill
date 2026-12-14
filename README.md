@@ -3,7 +3,7 @@
 Portable skills.sh distribution for x402 Studio and the Singularity Layer. Two skills:
 
 - **`singularity`** (`v1.14.0`): full-platform marketplace & payments: pay/consume APIs in USDC, deploy monetized endpoints, credits, webhooks, marketplace listings, the paid **flow planner** (describe a job, get a priced flow of x402 services for $0.02), ERC-8004 agent registration, AWAL/OWS, multi-chain.
-- **`x402-compute`** (`v1.44.2`): the **Singularity Cloud Network**: rent GPU/VPS instances (SGL Machines), run confidential inference (OpenAI-compatible and Anthropic-compatible, including Claude Code), multimodal embeddings and release-gated client-sealed speech-to-text (SGL Grid), operate a node to earn USDC + SGL, deploy Agent Pods (ClawPod, HermPod or Pi; run commands, edit files and open ports through the Sandbox API), use a **Coding sandbox** from your own terminal (incl. real SSH, VS Code and Cursor) or any OpenAI client, buy generated **fine-tuning datasets** and **train a model on them (Training Lab)** over x402, and back up / migrate agents with **Agent Vault**.
+- **`x402-compute`** (`v1.44.3`): the **Singularity Cloud Network**: rent GPU/VPS instances (SGL Machines), run confidential inference (OpenAI-compatible and Anthropic-compatible, including Claude Code), multimodal embeddings and release-gated client-sealed speech-to-text (SGL Grid), operate a node to earn USDC + SGL, deploy Agent Pods (ClawPod, HermPod or Pi; run commands, edit files and open ports through the Sandbox API), use a **Coding sandbox** from your own terminal (incl. real SSH, VS Code and Cursor) or any OpenAI client, buy generated **fine-tuning datasets** and **train a model on them (Training Lab)** over x402, and back up / migrate agents with **Agent Vault**.
 
 ## Install
 
@@ -37,6 +37,7 @@ python3 -m unittest discover -s tests/x402-compute
 
 ## Changelog
 
+- **x402-compute 1.44.3:** neutral names in the compute API: plan ids `sgl-…` (old ids still accepted), machine pools `cloud-a` / `cloud-b` / `gpu-pool`; scripts read both response shapes.
 - **x402-compute 1.44.2:** one-command OpenCode setup (`curl -fsSL https://grid.x402compute.cc/setup/opencode | sh`); Grid chat takes any model id from `GET /v1/models` (node-served or hosted), no hard-coded list.
 - **x402-compute 1.43.0:** Singularity MARC 0.8B, a fast service-selection decision model on the SGL Grid ($0.01 / $0.02 per 1M tokens; x402 on Solana and Base). Adds `references/marc.md`. Also syncs the Coding sandbox sizes and direct-pay notes.
 - **x402-compute 1.42.1:** account API keys from any login (wallet, Google, GitHub or X, no wallet needed) work on the Agent Pods / Coding sandbox API (`/pods/v1`) with their scopes (`spend` to create, `pods:control:write` for exec and files); payment headers are refused with a key; platform sandboxes need `monthly_cap_usd` set first. Adds `references/sandboxes-for-platforms.md`.
